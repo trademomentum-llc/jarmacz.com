@@ -1,31 +1,30 @@
-# Requirements
+# Security recovery requirements
 
 ## Objective
 
-Provide one minimal, reproducible dependency-remediation candidate based on live `main` commit `e03d0b11d8cf145f3566c96e17fb9ccf7fc6fda4` for every medium-or-higher npm Dependabot alert open at validation time.
+Restore the repository checks and remediate all 87 open npm Dependabot alerts observed on December 8, 2026. Continue the existing dependency PR #24 against organization main. This maintenance scope supersedes the earlier dependency-only candidate's 64-alert snapshot and its uncommitted-only delivery limit.
 
 ## Scope
 
-- Cover 30 alerts in the root lockfile and 34 alerts in `web/package-lock.json`.
-- Integrate the root Next.js/Biome changes represented by open PR #24 with the tested web remediation.
-- Replace stale PR #23's node-server 2.0.10 assumption with node-server 2.1.11 on every installed path.
-- Preserve existing application behavior and avoid unrelated source lint or type fixes.
-- Keep the candidate uncommitted and make no remote changes.
+- Upgrade the independent root Next.js and web Vite/Hono dependency graphs, including low-severity findings.
+- Repair existing lint, type, test, and source-scan failures needed to validate the dependency update.
+- Preserve site content, contact behavior, authentication boundaries, rate limits, production WSGI deployment, and the advanced CodeQL workflow.
+- Preserve the sibling project's immutable requirements, design, and technical specifications.
+- Publish the validated recovery through the existing PR. Independent reviewer approval was removed at the user's request; signatures and security/quality controls remain required.
 
 ## Acceptance criteria
 
-1. Fresh immutable installs succeed from both lockfiles.
-2. Root and web all-dependency npm audits report zero moderate, high, and critical findings.
-3. Web production audit reports zero moderate, high, and critical findings.
-4. Root and web production builds pass.
-5. Root typecheck and lint pass; web checks are recorded explicitly, including pre-existing source-quality gaps.
-6. Focused web development-server tests prove startup, frontend routing, Hono API routing, and shutdown with the fixed dependencies.
-7. Every live medium+ alert is mapped to the integrated root or web remediation in `artifacts/jarmacz-publication-readiness.json`.
-8. The low KaTeX advisory remains documented and is not hidden or counted as a medium+ success.
-9. `AGENTS.md`, `REQUIREMENTS.md`, `DESIGN.md`, `TECHNICAL.md`, `CHANGELOG.md`, and `TODO.md` exist and are visible to Git despite ignore rules.
+1. Immutable installs succeed independently at root and in web.
+2. Root/web all-dependency audits and web production audit report zero vulnerabilities at every severity.
+3. Every one of the 87 observed GitHub alerts maps to patched versions on every installed lockfile path.
+4. Root/web lint, type checks, and production builds pass; warnings remain explicitly recorded.
+5. Eight normal web API/client tests and three Flask tests pass. Flask tests cover both development entrypoints and health endpoints without sending email or opening sockets.
+6. Vite development and bundled production startup, frontend/API routing, session requirements, referenced assets, shutdown, and port closure pass on loopback.
+7. The four application equations render in both KaTeX display modes, with CSS/fonts supplied by the locked dependency.
+8. Fresh strict Semgrep security-audit and Gitleaks source scans have no findings; required scans have no parsing errors.
+9. Existing PR documentation and current evidence are available in the repository. Do not publish credentials, private alert payloads, generated build output, or caches.
+10. Verify the signed published head, current-head checks, merge, and GitHub alert rescan separately. Local audit results do not establish remote alert closure or deployment.
 
-## Non-goals
+## Limits
 
-- No application feature, UI, API, lint-rule, or type-error redesign.
-- No commit, push, pull-request mutation, alert mutation, branch mutation, or repository-settings change.
-- No suppression of audit findings and no semver-major downgrade.
+No feature redesign, alert dismissal, scan suppression, review impersonation, or unverified secret-rotation claim. Browser interaction was unavailable during local verification; recorded evidence covers automated source, API, rendering, build, and asset checks. Production database, OAuth, and SMTP integrations were not contacted.

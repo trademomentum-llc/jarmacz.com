@@ -1,64 +1,35 @@
-# Technical Reference
+# Security recovery technical reference
 
-## Base and runtime
+Repository: trademomentum-llc/jarmacz.com. Integration base: f4292a792130f03b7276810428907481f242e2e5. Existing PR #24 head before recovery: b3c0536d4ee925748bd6a991ae3abbe30b7c10aa. Dependency inputs incorporate the unpublished candidate 77a4f1040d1f2462580989270588689d2f7d1e80 and update its minimatch override to 11.0.10.
 
-- Repository: `trademomentum-llc/jarmacz.com`
-- Default branch: `main`
-- Base commit: `e03d0b11d8cf145f3566c96e17fb9ccf7fc6fda4`
-- Root runtime requirement: Node `>=20.9.0`
-- Validation runtime: Node 24 with npm 11
+Validation used Node 26.14.0, npm 11.21.3, and Python 3.15.2. Root requires Node >=20.9; web tooling requires a compatible current Node runtime. Lockfiles and evidence hashes identify the actual installed graph.
 
-## Root dependency changes
+## Selected dependency versions
 
-- `next`: `^16.4.6`
-- `@biomejs/biome`: `2.6.6`
-- `postcss` override: `^8.5.23`
-- `nanoid` override: `^3.3.18`
-- `lint`: `biome lint src`
-- `typecheck`: `tsc --noEmit`
-
-## Web direct dependency changes
-
-- `@hono/node-server`: `^2.1.11`
-- `hono`: `^4.13.16`
-- `js-yaml`: `^4.3.2`
-- `mysql2`: `^3.23.1`
-- `react-router`: `^7.18.2`
-- `zod`: `^4.6.6`
-- `postcss`: `^8.5.23`
-- `typescript-eslint`: `^8.74.0`
-- `vite`: `^7.3.7`
-- `vitest`: `^4.1.12`
-
-The lockfile also updates affected instances of `@vitest/mocker`, `baseline-browser-mapping`, `brace-expansion`, `browserslist`, `nanoid`, `postcss-selector-parser`, `source-map-js`, and their required dependencies.
-
-## Hono override contract
-
-- `@hono/node-server` resolves to 2.1.11 for both production and `@hono/vite-dev-server`.
-- `@hono/vite-dev-server` uses `minimatch` 11.0.9.
-- No `node_modules/@hono/vite-dev-server/node_modules/@hono/node-server` vulnerable nested entry remains.
+- Root: Next.js 16.4.6; Biome 2.6.6; postcss >=8.5.23 and nanoid >=3.3.18 overrides.
+- Web: @hono/node-server 2.1.11, hono 4.13.16, react-router 7.18.5, katex 0.18.2, vite 7.3.7, vitest 4.1.12, cross-spawn 7.1.2, and scoped minimatch 11.0.10.
+- Other updated dependency paths are described by the complete lockfiles and public advisory mapping in the evidence record.
 
 ## Verification commands
-
-Run from the candidate repository root unless a `web` prefix is shown:
 
 ```sh
 npm ci
 npm audit --json
-npm run typecheck
 npm run lint
+npm run typecheck
 npm run build
-
 npm --prefix web ci
 npm --prefix web audit --json
 npm --prefix web audit --omit=dev --json
+npm --prefix web run lint
 npm --prefix web run check
 npm --prefix web test
 npm --prefix web run build
+python3 -m unittest discover -s api/tests -v
 ```
 
-The focused development smoke starts local Vite on an allocated loopback port, checks `/` for 200 HTML, checks an unknown `/api/*` route for Hono's expected 404 JSON, sends SIGTERM, and verifies the port closes. It uses only loopback dummy URLs and requires no credentials or external service.
+Install api/requirements.txt in a virtual environment before running the Flask tests. Tests use normal health/API calls and mocked HTTP requests; no production credentials are needed. See docs/SECURITY_RECOVERY.md for the Flask development binding and environment variables.
 
-## Explicit residual
+Development and production smoke checks use allocated loopback ports and dummy environment values pointing at .invalid hosts or an unused local database port. The production harness restricts the listener to loopback without altering the built application. It checks HTML, JSON 404, public ping, unauthenticated user response, client-side route fallback, JavaScript, KaTeX CSS/font assets, and port closure.
 
-`katex` 0.17.x retains low-severity GHSA-238p-pmpm-9mq7. It is outside the medium+ remediation target and is not suppressed. Fresh command outcomes and publication gates are recorded in `artifacts/jarmacz-publication-readiness.json`.
+The required source scan is Semgrep p/security-audit with --error, --strict, --metrics=off, and --disable-version-check. Gitleaks scans all publication source with redacted output. Generated Next.js preview keys are build artifacts and are not published. Root lint has 29 existing warnings; web lint has no errors or warnings. Browser interaction and live production integrations remain unverified.

@@ -35,9 +35,9 @@
 - Rate limits guard against abuse; adjust thresholds in `api/app.py` only after discussing operational impact.
 - Use TLS when testing email flows; confirm SMTP credentials through a non-root account before merging.
 
-## Dependency Remediation Candidate
-- The uncommitted candidate is based on `main` commit `e03d0b11d8cf145f3566c96e17fb9ccf7fc6fda4` and covers the 64 medium+ npm alert paths observed during live validation: 30 root and 34 web.
-- Root Next.js/Biome changes integrate open PR #24; web changes supersede stale PR #23's node-server 2.0.10 assumption with 2.1.11 and tested Hono development overrides.
-- Keep dependency work limited to manifests, lockfiles, `biome.json`, and these root records. Do not broaden into unrelated application lint or type fixes.
-- Use `REQUIREMENTS.md` for acceptance criteria, `DESIGN.md` for the override rationale, `TECHNICAL.md` for versions and commands, `CHANGELOG.md` for the patch summary, and `TODO.md` for residual work.
-- Preserve and report the low KaTeX residual. Do not suppress advisories or claim remote alert resolution from local evidence.
+## Security Recovery Maintenance
+- Current recovery requirements are in `REQUIREMENTS.md`, design in `DESIGN.md`, and technical verification in `TECHNICAL.md`.
+- The December 8 recovery includes the dependency, lint, type, test, and source-scan fixes required to restore repository checks.
+- Web tests run with `npm --prefix web test`; Flask tests run with `python3 -m unittest discover -s api/tests -v` after installing the API requirements.
+- Keep root and web installs/audits separate. Preserve all installed-path advisory mappings and report warnings and unavailable browser/deployment checks explicitly.
+- Publish through existing PR #24 with verified signatures and passing applicable checks. The user removed required reviewer approval; security/quality checks, pull-request routing, and review-thread resolution remain enforced.

@@ -39,4 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Python development artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# Keep the canonical recovery requirements visible
 !/REQUIREMENTS.md
