@@ -15,9 +15,6 @@ permissions:
 
 jobs:
   analyze:
-    # Default setup is enabled for this repository. Skip this redundant
-    # advanced configuration because its SARIF uploads are rejected.
-    if: ${{ false }}
     # Rendered names must stay exactly "Analyze (javascript-typescript)" and
     # "Analyze (python)" to match the existing CodeQL check names that
     # ruleset 9566021's code_scanning rule evaluates. Do not rename.
@@ -52,3 +49,7 @@ jobs:
         uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
         with:
           category: "/language:${{matrix.language}}"
+          # Default setup publishes code-scanning results. Avoid a duplicate
+          # SARIF upload, which GitHub rejects while default setup is enabled.
+          upload: never
+          wait-for-processing: false
