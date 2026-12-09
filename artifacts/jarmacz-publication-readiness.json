@@ -1,0 +1,3160 @@
+{
+  "schema_version": 1,
+  "classification": "public sanitized verification evidence",
+  "observed_at": "2026-12-08T22:13:36.363037+00:00",
+  "repository": "trademomentum-llc/jarmacz.com",
+  "integration_base": "f4292a792130f03b7276810428907481f242e2e5",
+  "prior_pr_head": "b3c0536d4ee925748bd6a991ae3abbe30b7c10aa",
+  "runtime": {
+    "node": "26.14.0",
+    "npm": "11.21.3",
+    "python": "3.15.2"
+  },
+  "checks": {
+    "root-audit": {
+      "exit_code": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "root-lint": {
+      "exit_code": 0
+    },
+    "root-typecheck": {
+      "exit_code": 0
+    },
+    "root-build": {
+      "exit_code": 0
+    },
+    "web-audit": {
+      "exit_code": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "web-audit-production": {
+      "exit_code": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "web-lint": {
+      "exit_code": 0
+    },
+    "web-typecheck": {
+      "exit_code": 0
+    },
+    "web-test": {
+      "exit_code": 0
+    },
+    "web-build": {
+      "exit_code": 0
+    },
+    "flask-test": {
+      "exit_code": 0
+    }
+  },
+  "security_scans": {
+    "semgrep": {
+      "config": "p/security-audit",
+      "strict": true,
+      "findings": 0,
+      "errors": 0
+    },
+    "gitleaks": {
+      "source_findings": 0
+    }
+  },
+  "github_alert_inventory": {
+    "repository": "trademomentum-llc/jarmacz.com",
+    "baseline": "f4292a792130f03b7276810428907481f242e2e5",
+    "total": 87,
+    "baselineConfirmed": 87,
+    "patched": 87,
+    "removed": 0,
+    "stillAffected": 0
+  },
+  "advisory_mapping": [
+    {
+      "advisory": "GHSA-w3gc-668g-rf8f",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "cross-spawn",
+      "range": ">= 7.0.0 < 7.1.1",
+      "before": [
+        {
+          "path": "node_modules/cross-spawn",
+          "version": "7.0.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/cross-spawn",
+          "version": "7.1.2",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-m6qr-m48x-3xhh",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "cross-spawn",
+      "range": ">= 7.0.4 < 7.1.0",
+      "before": [
+        {
+          "path": "node_modules/cross-spawn",
+          "version": "7.0.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/cross-spawn",
+          "version": "7.1.2",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-c859-jr93-m5j4",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "minimatch",
+      "range": ">= 7.4.0 <= 11.0.7",
+      "before": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "version": "10.2.5",
+          "affected": true
+        },
+        {
+          "path": "node_modules/eslint/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/minimatch",
+          "version": "9.0.9",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/minimatch",
+          "version": "11.0.10",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-ghv9-86vm-4v8m",
+      "severity": "critical",
+      "manifest": "web/package-lock.json",
+      "package": "cross-spawn",
+      "range": ">= 7.0.0 < 7.1.0",
+      "before": [
+        {
+          "path": "node_modules/cross-spawn",
+          "version": "7.0.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/cross-spawn",
+          "version": "7.1.2",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-2rq8-3rm6-2w8f",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "react-router",
+      "range": ">= 7.0.0 < 7.18.5",
+      "before": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-qhgm-jj2j-75wj",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "react-router",
+      "range": ">= 7.0.0 < 7.18.5",
+      "before": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-g3hv-75wg-m249",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "minimatch",
+      "range": ">= 7.0.0 < 11.0.1",
+      "before": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "version": "10.2.5",
+          "affected": true
+        },
+        {
+          "path": "node_modules/eslint/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/minimatch",
+          "version": "9.0.9",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/minimatch",
+          "version": "3.1.5",
+          "affected": false
+        },
+        {
+          "path": "node_modules/minimatch",
+          "version": "11.0.10",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-rmxm-3fg6-px4f",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "@hono/node-server",
+      "range": ">= 1.19.10 < 2.1.3",
+      "before": [
+        {
+          "path": "node_modules/@hono/node-server",
+          "version": "1.19.14",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@hono/node-server",
+          "version": "2.1.11",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-rj75-hqrm-r3gf",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "postcss-selector-parser",
+      "range": "< 6.1.5",
+      "before": [
+        {
+          "path": "node_modules/postcss-selector-parser",
+          "version": "6.1.4",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/postcss-selector-parser",
+          "version": "6.1.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-238p-pmpm-9mq7",
+      "severity": "low",
+      "manifest": "web/package-lock.json",
+      "package": "katex",
+      "range": ">= 0.11.0 < 0.18.2",
+      "before": [
+        {
+          "path": "node_modules/katex",
+          "version": "0.17.0",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/katex",
+          "version": "0.18.2",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-hxh3-vqpv-xpqv",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": "< 4.13.7",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-q2hr-2g5m-vwhr",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "brace-expansion",
+      "range": ">= 4.0.0 < 5.0.12",
+      "before": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "version": "5.0.7",
+          "affected": true
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "2.1.2",
+          "affected": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": false
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "5.1.2",
+          "affected": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-mcj8-r9mp-w47p",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.3.8",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-wq5f-xc86-pv6w",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "sharp",
+      "range": "< 0.35.5",
+      "before": [
+        {
+          "path": "node_modules/sharp",
+          "version": "0.34.5",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/sharp",
+          "version": "0.35.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-vcvr-r3jv-pc5j",
+      "severity": "critical",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.2.0 < 16.3.6",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-x8j4-g9rr-8j87",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "react-router",
+      "range": ">= 6.0.0 < 7.18.3",
+      "before": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-7m2v-44vx-v55w",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "react-router",
+      "range": ">= 6.4.0 < 7.18.3",
+      "before": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-8wpx-2pj4-ggvx",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "react-router",
+      "range": ">= 7.12.0 < 7.18.3",
+      "before": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-mjj8-rxh9-q8f5",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "react-router",
+      "range": ">= 7.11.0 < 7.18.4",
+      "before": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-rhh4-g77r-r9qj",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 <= 16.4.4",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-f3mh-rxg3-f5g2",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 <= 16.4.4",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-7qx7-33qx-rqx2",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 <= 16.4.4",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-pc58-hwjq-p385",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 <= 16.4.4",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-vc7v-qv4w-wrv8",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.2.0 <= 16.4.4",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-46wx-v44x-9hh2",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": "< 4.13.16",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-4m76-xfj5-7975",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": "< 4.13.16",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-h7mg-cq63-vhpq",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": ">= 4.1.4 <= 4.13.15",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-4h7h-rv7c-7m2v",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": ">= 4.5.1 <= 4.13.15",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-3gg2-335m-rxc6",
+      "severity": "low",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": ">= 3.12.0 <= 4.13.15",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-jpvv-r467-5p4w",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "@hono/node-server",
+      "range": "< 1.19.18",
+      "before": [
+        {
+          "path": "node_modules/@hono/node-server",
+          "version": "1.19.14",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@hono/node-server",
+          "version": "2.1.11",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-mrhx-c7xc-m3w5",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "zod",
+      "range": "< 4.6.6",
+      "before": [
+        {
+          "path": "node_modules/zod",
+          "version": "4.4.3",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/zod",
+          "version": "4.6.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-673q-mjm6-r5xr",
+      "severity": "critical",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 <= 16.4.0",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-p3m5-59mp-jv5r",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 <= 16.4.0",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-2464-fhr4-w9xw",
+      "severity": "critical",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 <= 16.4.0",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-qxg6-89mg-rqv8",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "@vitest/mocker",
+      "range": ">= 2.1.0-beta.7 < 4.1.12",
+      "before": [
+        {
+          "path": "node_modules/@vitest/mocker",
+          "version": "4.1.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@vitest/mocker",
+          "version": "4.1.12",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-9jrq-w75r-8gcw",
+      "severity": "low",
+      "manifest": "web/package-lock.json",
+      "package": "vite",
+      "range": ">= 7.0.0 <= 7.3.6",
+      "before": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.7",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-rq7h-c2jc-7f22",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "vite",
+      "range": ">= 7.0.0 <= 7.3.6",
+      "before": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.7",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-r825-w8mm-5pxw",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "vite",
+      "range": ">= 7.0.0 <= 7.3.6",
+      "before": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.7",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-587h-7wmj-h5pm",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "vite",
+      "range": ">= 7.0.0 <= 7.3.6",
+      "before": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.7",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-698v-4r3x-3vcv",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "vite",
+      "range": ">= 7.0.0 <= 7.3.6",
+      "before": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/vite",
+          "version": "7.3.7",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-5r4p-p66f-jhc7",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": ">= 4.12.4 < 4.13.11",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-q2hr-2g5m-vwhr",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "brace-expansion",
+      "range": "< 1.1.21",
+      "before": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": true
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": true
+        },
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "version": "5.0.7",
+          "affected": false
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "2.1.2",
+          "affected": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "5.1.2",
+          "affected": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-68fv-2mgg-jv7q",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "source-map-js",
+      "range": ">= 1.0.0 < 1.2.2",
+      "before": [
+        {
+          "path": "node_modules/source-map-js",
+          "version": "1.2.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/source-map-js",
+          "version": "1.3.0",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-68fv-2mgg-jv7q",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "source-map-js",
+      "range": ">= 1.0.0 < 1.2.2",
+      "before": [
+        {
+          "path": "node_modules/source-map-js",
+          "version": "1.2.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/source-map-js",
+          "version": "1.2.2",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-39w2-rjm5-chcv",
+      "severity": "low",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.3.8",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-f87g-xv8r-7p7x",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.3.8",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-4jqv-mc3x-m676",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.3.8",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-cjq9-62q9-8jv4",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.3.8",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-q2hr-2g5m-vwhr",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "brace-expansion",
+      "range": ">= 2.0.0 < 2.1.7",
+      "before": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "version": "5.0.7",
+          "affected": false
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "2.1.2",
+          "affected": true
+        },
+        {
+          "path": "node_modules/eslint/node_modules/brace-expansion",
+          "version": "1.1.16",
+          "affected": false
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        },
+        {
+          "path": "node_modules/@eslint/eslintrc/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "5.1.2",
+          "affected": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/brace-expansion",
+          "version": "1.1.22",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-2883-xcg3-v3hh",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "js-yaml",
+      "range": ">= 4.0.0 < 4.3.2",
+      "before": [
+        {
+          "path": "node_modules/js-yaml",
+          "version": "4.3.0",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/js-yaml",
+          "version": "4.3.2",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-p293-qw3h-jr36",
+      "severity": "critical",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.3.3",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-2xp9-vwfh-vxw4",
+      "severity": "critical",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.3.3",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-w5vr-8v7q-w6rv",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "baseline-browser-mapping",
+      "range": ">= 2.0.0 < 2.11.0",
+      "before": [
+        {
+          "path": "node_modules/baseline-browser-mapping",
+          "version": "2.10.42",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/baseline-browser-mapping",
+          "version": "2.11.41",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-w5vr-8v7q-w6rv",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "baseline-browser-mapping",
+      "range": ">= 2.0.0 < 2.11.0",
+      "before": [
+        {
+          "path": "node_modules/baseline-browser-mapping",
+          "version": "2.10.42",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/baseline-browser-mapping",
+          "version": "2.11.38",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-82fw-gwwq-j7x9",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "vitest",
+      "range": ">= 2.1.0 < 4.1.11",
+      "before": [
+        {
+          "path": "node_modules/vitest",
+          "version": "4.1.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/vitest",
+          "version": "4.1.12",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-rgj7-g3m4-5g8c",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "sharp",
+      "range": "< 0.35.4",
+      "before": [
+        {
+          "path": "node_modules/sharp",
+          "version": "0.34.5",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/sharp",
+          "version": "0.35.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-82fw-gwwq-j7x9",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "@vitest/mocker",
+      "range": ">= 2.1.0 < 4.1.11",
+      "before": [
+        {
+          "path": "node_modules/@vitest/mocker",
+          "version": "4.1.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@vitest/mocker",
+          "version": "4.1.12",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-g6gw-c38x-mqfc",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": "< 4.13.5",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-crvj-82cr-hjcx",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": "< 4.13.5",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-gqvv-2mrq-wpjv",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": "< 4.13.5",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-73wf-gq98-2v4g",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "browserslist",
+      "range": "<= 4.28.6",
+      "before": [
+        {
+          "path": "node_modules/browserslist",
+          "version": "4.28.5",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/browserslist",
+          "version": "4.29.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-rgwj-5xj2-c3m3",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "mysql2",
+      "range": "<= 3.23.0",
+      "before": [
+        {
+          "path": "node_modules/mysql2",
+          "version": "3.22.6",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/mysql2",
+          "version": "3.23.1",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-4c39-4ccg-62r3",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-2v37-7h3g-55p8",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "nanoid",
+      "range": "< 3.3.18",
+      "before": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "5.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/postcss/node_modules/nanoid",
+          "version": "3.3.15",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "5.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/postcss/node_modules/nanoid",
+          "version": "3.3.20",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-2v37-7h3g-55p8",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "nanoid",
+      "range": "< 3.3.18",
+      "before": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "3.3.15",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "3.3.20",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-frvp-7c67-39w9",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "@hono/node-server",
+      "range": "< 1.19.15",
+      "before": [
+        {
+          "path": "node_modules/@hono/node-server",
+          "version": "1.19.14",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/@hono/node-server",
+          "version": "2.1.11",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-fxqj-rqcc-2cmp",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "postcss",
+      "range": "<= 8.5.22",
+      "before": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.16",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.23",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-fxqj-rqcc-2cmp",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "postcss",
+      "range": "<= 8.5.22",
+      "before": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.16",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.33",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-28wg-ghj8-5hjv",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "nanoid",
+      "range": "< 3.3.16",
+      "before": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "5.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/postcss/node_modules/nanoid",
+          "version": "3.3.15",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "5.1.16",
+          "affected": false
+        },
+        {
+          "path": "node_modules/postcss/node_modules/nanoid",
+          "version": "3.3.20",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-28wg-ghj8-5hjv",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "nanoid",
+      "range": "< 3.3.16",
+      "before": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "3.3.15",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "3.3.20",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-5p4m-2wfm-xmqj",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "js-yaml",
+      "range": ">= 4.0.0 < 4.3.1",
+      "before": [
+        {
+          "path": "node_modules/js-yaml",
+          "version": "4.3.0",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/js-yaml",
+          "version": "4.3.2",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-f23p-vx2j-j53r",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": ">= 3.8.0 < 4.12.34",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-79qm-7rj5-m7r9",
+      "severity": "low",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": ">= 4.7.0 < 4.12.34",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-qwww-vcr4-c8h2",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "react-router",
+      "range": ">= 7.12.0 < 7.18.2",
+      "before": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.1",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/react-router",
+          "version": "7.18.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-54fx-42gc-7vw4",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": ">= 4.12.0 < 4.12.34",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-8j4g-w8fx-2239",
+      "severity": "medium",
+      "manifest": "web/package-lock.json",
+      "package": "hono",
+      "range": "< 4.12.34",
+      "before": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.12.28",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/hono",
+          "version": "4.13.16",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-r28c-9q8g-f849",
+      "severity": "high",
+      "manifest": "web/package-lock.json",
+      "package": "postcss",
+      "range": "<= 8.5.17",
+      "before": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.16",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.23",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-r28c-9q8g-f849",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "postcss",
+      "range": "<= 8.5.17",
+      "before": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.16",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.33",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-6gpp-xcg3-4w24",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-p9j2-gv94-2wf4",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-68g3-v927-f742",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-955p-x3mx-jcvp",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-4633-3j49-mh5q",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-q8wf-6r8g-63ch",
+      "severity": "medium",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-89xv-2m56-2m9x",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-m99w-x7hq-7vfj",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "next",
+      "range": ">= 16.0.0 < 16.2.11",
+      "before": [
+        {
+          "path": "node_modules/next",
+          "version": "16.2.10",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/next",
+          "version": "16.4.6",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    },
+    {
+      "advisory": "GHSA-f88m-g3jw-g9cj",
+      "severity": "high",
+      "manifest": "package-lock.json",
+      "package": "sharp",
+      "range": "< 0.35.0",
+      "before": [
+        {
+          "path": "node_modules/sharp",
+          "version": "0.34.5",
+          "affected": true
+        }
+      ],
+      "after": [
+        {
+          "path": "node_modules/sharp",
+          "version": "0.35.5",
+          "affected": false
+        }
+      ],
+      "status": "patched",
+      "baselineConfirmed": true
+    }
+  ],
+  "warnings": [
+    "Root Biome lint: 29 warnings, zero errors.",
+    "Web build: bundle-size warning.",
+    "Flask tests: existing in-memory rate-limit storage warning; SMTP intentionally unconfigured."
+  ],
+  "verification_limits": [
+    "Browser interaction was unavailable.",
+    "No production database, OAuth or SMTP service was contacted.",
+    "Local fixes do not establish remote alert closure or deployment."
+  ],
+  "reviewer_policy": {
+    "required_approving_review_count": 0,
+    "require_last_push_approval": false,
+    "scope": "trademomentum-llc/jarmacz.com default branch only"
+  },
+  "publication": {
+    "source_published": false,
+    "merge_verified": false,
+    "remote_alert_closure_verified": false
+  },
+  "inputs": [
+    {
+      "path": "api/app.py",
+      "sha256": "7904f9680d86b4ae0bdebc95d50d99390ce05aadbab478e6ec51e0fb8fd51b86"
+    },
+    {
+      "path": "api/tests/test_startup.py",
+      "sha256": "3d49e011105d05c096918fb0998c1004cfd08d27167c140b4e5f25609122c2df"
+    },
+    {
+      "path": "app.py",
+      "sha256": "127e7af55718c19fbf5a8b27c10143d92f48123c89f7f4b82a2eb4d42e42727f"
+    },
+    {
+      "path": "biome.json",
+      "sha256": "c8954508dcbb47a03eb3ef7e53e26ee377148a7d2bc8ccf58df80e1ac9de26ee"
+    },
+    {
+      "path": "dipg-framework.html",
+      "sha256": "533892f010a53d0b3538993cc910f645a37ffb5bdf180ba96fbd26ec05661084"
+    },
+    {
+      "path": "dipg.html",
+      "sha256": "492d2168f3919a8b136404b375d35f5eb2d26093746f783896e1c907d25d0fc6"
+    },
+    {
+      "path": "frameworks.html",
+      "sha256": "549b6a481583ff59694db007f3a77be74121079dc3802970b377822494ab0146"
+    },
+    {
+      "path": "home.html",
+      "sha256": "314271754206e4ea964c91d551ee44feb81f140e0e9e2d1f9d79802ba105efc0"
+    },
+    {
+      "path": "ihep-framework.html",
+      "sha256": "57fb261654a264fd735000c7a1e17b63f2c5a90ef6902fbbb8119c046e5c0d03"
+    },
+    {
+      "path": "ihep.html",
+      "sha256": "ecf51431027a3e2f977e997bc3a0db1449e123e967b55b77b13a5c5c42e46fa8"
+    },
+    {
+      "path": "index.html",
+      "sha256": "1e6d6573c8d69c9e25228ee8e86eab4320038ab4786d04bdc70d600fb83e9c4c"
+    },
+    {
+      "path": "index_enhanced.html",
+      "sha256": "dc0295b4253f09b55ba74c4a911a92e6546ab18f3cd8726cdfa610d5fcf9d1d5"
+    },
+    {
+      "path": "jess-framework.html",
+      "sha256": "77f93234740f8e11d51e8e3d7659936d6c2a9fdab9d0ad428c6f4188227b17d6"
+    },
+    {
+      "path": "jess.html",
+      "sha256": "6fa49cb2c555c6cb814d57a4a5ea200bc6ee72e53f5cec59d08c70357d679be8"
+    },
+    {
+      "path": "js/js/main.js",
+      "sha256": "89d2a5859f8f9ef54de84fe6bfcf2e3c3109b3af124634652f445f45ed99048e"
+    },
+    {
+      "path": "js/main.js",
+      "sha256": "89d2a5859f8f9ef54de84fe6bfcf2e3c3109b3af124634652f445f45ed99048e"
+    },
+    {
+      "path": "main.css",
+      "sha256": "fc89985005303237f8b208db6ac076b9aa01530aa366a3074438a1b468da8734"
+    },
+    {
+      "path": "main.js",
+      "sha256": "89d2a5859f8f9ef54de84fe6bfcf2e3c3109b3af124634652f445f45ed99048e"
+    },
+    {
+      "path": "mathematical-frameworks.html",
+      "sha256": "9ee26ed27062fd602bb66c7c932e2c059d92e3493911186eb640599cdd4d1398"
+    },
+    {
+      "path": "mininet_sim.py",
+      "sha256": "e19ead0b89c7f26c472b48107bc779df91382164b888a32513868012d82e7ae5"
+    },
+    {
+      "path": "mission-valley-framework.html",
+      "sha256": "d240a80c2d7e81e571700ab199112eb6bdd416bdc565e3184b489f47af1e67aa"
+    },
+    {
+      "path": "mission-valley.html",
+      "sha256": "e330446ca7698cdb6707c33fdb55fa9ac15203db9befb75800f8464aebb88618"
+    },
+    {
+      "path": "neurodivergent-ai-project.html",
+      "sha256": "bbbdc3a9df04f8b6dc8e4d632172a7d659149166d7468f13ed647fab8aaab2e8"
+    },
+    {
+      "path": "neurodivergent-ai.html",
+      "sha256": "7fd31c78ded2db96dea4edd4367f9b315d132b0215bd63bfe50510b6b9d2f9ca"
+    },
+    {
+      "path": "neurodivergent-framework.html",
+      "sha256": "7dd23e5db7c0d02b01b24b94a8b18be1a0394caa30831504deae8d704673a66f"
+    },
+    {
+      "path": "next.config.js",
+      "sha256": "772112914f709b0432194b86ffbc682844f438177bdf0d1198909cca369a837b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "1141331d5e677bc9630da7d508adfaa7cf48a4b998138deefec724235fa81106"
+    },
+    {
+      "path": "package.json",
+      "sha256": "53fc87e8e00cd208ff9d810dbad66f1ac7c17fb60f971ba571c9c28a58ddbda1"
+    },
+    {
+      "path": "projects.html",
+      "sha256": "797b4e0a7ad0620f52fbbbb710b3febbd10dbac5b298b0c1d125ed2b2ab94c15"
+    },
+    {
+      "path": "projects_portfolio.html",
+      "sha256": "36f0c4d6afa4562a2773c406c3bf89febe043d66925e341ac129fecf9050b9b6"
+    },
+    {
+      "path": "services.html",
+      "sha256": "a9542669ded92eb8a74a3b9f627151f83537cf7a86931d1869e439735936f16b"
+    },
+    {
+      "path": "src/app/frameworks/dipg/page.tsx",
+      "sha256": "c523a7aa764332f07bcf3e1119635e56d13b5067653fe33bc67e6b97c09b074f"
+    },
+    {
+      "path": "src/app/frameworks/ihep/page.tsx",
+      "sha256": "dcffec028c74580e1eb108900e5f2ad069e9aa77c980ba3cb59e353413ec3ee1"
+    },
+    {
+      "path": "src/app/frameworks/jess/page.tsx",
+      "sha256": "50a1c2e6203e425d9113b0c870752fec3d8739078782968186076fe4e3045d3b"
+    },
+    {
+      "path": "src/app/frameworks/mathematical/page.tsx",
+      "sha256": "2bcb7c0ca666c75d81fb0472c96441811c09e0ddec746047f1e77978b0767792"
+    },
+    {
+      "path": "src/app/frameworks/mission-valley/page.tsx",
+      "sha256": "ba2c610708dd154d57e66a91b548c9e7f6668152ad1d5f206d56d26df272bbf1"
+    },
+    {
+      "path": "src/app/frameworks/neurodivergent/page.tsx",
+      "sha256": "0c15a0b7db33b9a0140000c9c50651ddf5329f4e9acc58f7bac1258b19dbe4f5"
+    },
+    {
+      "path": "src/app/frameworks/page.tsx",
+      "sha256": "4622561091ce52d058d965eca0ab79592adcac95d86f7b7485adc834f8472788"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "6d29c1ab66036060d0188ac27f76664ae83ac80869cc3ebd1c3bd31fa3be0dd8"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "5fa182aa31295a376ad9eb81abf80251beadbbfbb164f41d699f9fe5b6d02357"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "65001f3f56e3bb109ff7d5d74c47d4ba32f6ddf4883a9213d05997d63783d60d"
+    },
+    {
+      "path": "src/app/projects/dipg/page.tsx",
+      "sha256": "b4d6da6baafae1d7b64e1061aab3b62776637a5d743159e834b0e2b7cf601622"
+    },
+    {
+      "path": "src/app/projects/ihep/page.tsx",
+      "sha256": "9990e666a22ac791c8c310a9e55bdd2506168fe78dd5aa210046bf91832896de"
+    },
+    {
+      "path": "src/app/projects/jess/page.tsx",
+      "sha256": "c3a952d187e8b5075e302285e63f7998417e838e71c0eafec4f63aa259347f9e"
+    },
+    {
+      "path": "src/app/projects/mission-valley/page.tsx",
+      "sha256": "193bba8019aeae31de3fcf1fc785305e59e9f76bd4bf559270d521693a2de4e8"
+    },
+    {
+      "path": "src/app/projects/neurodivergent-ai/page.tsx",
+      "sha256": "49e5bd48b005586cdcd9519e81f51e3667087062ad620635467fd6613ef674ef"
+    },
+    {
+      "path": "src/app/projects/page.tsx",
+      "sha256": "f2fd63e949cc42395e07d0c73bff030615cc84d6eddd043ef41a8c94af5fbcb5"
+    },
+    {
+      "path": "src/app/services/page.tsx",
+      "sha256": "f727971a6f542ab643e4bff2eefd857a7389f28cf61e71b0e10fb9cb9a0ca198"
+    },
+    {
+      "path": "src/components/AnimatedCounter.tsx",
+      "sha256": "a2407669d1be24de38de97f545c4c28fec084caf6658892fc59d075d0707762b"
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "sha256": "3fec8e38e6eda0115ed7c265afe306ab7a8f0be15240f704b1e3d2b37accd60d"
+    },
+    {
+      "path": "src/components/Navigation.tsx",
+      "sha256": "b3de88ef39a9ec6a6c66ecab52eae68c02227a4ca7c970fa02c7cc0f4816134e"
+    },
+    {
+      "path": "src/components/NeuralCanvas.tsx",
+      "sha256": "0f2d6db5a4bbf2879b6bbf8d404c89750296a603b9e151f725b2beb5b37eb28d"
+    },
+    {
+      "path": "src/styles/dipg-framework.css",
+      "sha256": "41ee5c903a8358356585286d5dfedddc18d6035613af7f9f3eb28c14093fae37"
+    },
+    {
+      "path": "src/styles/dipg.css",
+      "sha256": "0a29086af9784796cc684eefdb58a0dbd56469adec23803a50aa213987a013a6"
+    },
+    {
+      "path": "src/styles/frameworks.css",
+      "sha256": "f029b58dd26a0b5a5ab9dea25c652a4b047ebacd4e076408c244b02e88bbac7b"
+    },
+    {
+      "path": "src/styles/ihep-framework.css",
+      "sha256": "90f7996b0a4a09fde26035c172be0aa757342a8e77da50d430878271e80cbd8a"
+    },
+    {
+      "path": "src/styles/index.css",
+      "sha256": "ef10176a2706f2a8ece88d86814001acade8edc15cb1546f87d632ebc7b904a5"
+    },
+    {
+      "path": "src/styles/jess-framework.css",
+      "sha256": "ded4af09895d75f19eeed1c4e0bb600f932df1df1fa333e43902158b1e024040"
+    },
+    {
+      "path": "src/styles/jess.css",
+      "sha256": "826bc8d7070178a394725d4ac11f2904ea4acc9015dc92d4bba73ee487fc9075"
+    },
+    {
+      "path": "src/styles/main.css",
+      "sha256": "10cbd95e4a4841e07d2f8611af01afe30ab9007f70cff2a3aa57faa9f814a193"
+    },
+    {
+      "path": "src/styles/mathematical-frameworks.css",
+      "sha256": "dec9dcd7c7c7e160cef4c77bcf8d15930a9812c4bcf6e8af501bfd5ac4412783"
+    },
+    {
+      "path": "src/styles/mission-valley-framework.css",
+      "sha256": "be83303cb108fc1e2e57abcf288441e91259c8e76ccb68336d9f7b218ad6b4e0"
+    },
+    {
+      "path": "src/styles/mission-valley.css",
+      "sha256": "08d70282400dd0d48667524e0f0a054da99355a9c211a533f7c40be07af30fbe"
+    },
+    {
+      "path": "src/styles/neurodivergent-ai-project.css",
+      "sha256": "994c94d120d89b00978ed25ecaefab122ffa942c39d10cd85e7639ce61edbab8"
+    },
+    {
+      "path": "src/styles/neurodivergent-framework.css",
+      "sha256": "d742566111b2af82de085ecd8c5aa3edd10f3dfba48487fc94807ca76eabdaa6"
+    },
+    {
+      "path": "src/styles/neurodivergent.css",
+      "sha256": "e37cc34a617bf93d2ada18437a72b7b3bb0290c80090f13d01be10a95c42ad92"
+    },
+    {
+      "path": "src/styles/services.css",
+      "sha256": "91fc68a98e3030b2c569809663b71c28fec7c3dfa638fa66607cab62de8f116b"
+    },
+    {
+      "path": "src/styles/utilities.css",
+      "sha256": "dc073e6f93eae31d490e24a5a13f06d05b2a2304d80ca5588bc2606216d755c3"
+    },
+    {
+      "path": "styles/dipg-framework.css",
+      "sha256": "41ee5c903a8358356585286d5dfedddc18d6035613af7f9f3eb28c14093fae37"
+    },
+    {
+      "path": "styles/dipg.css",
+      "sha256": "0a29086af9784796cc684eefdb58a0dbd56469adec23803a50aa213987a013a6"
+    },
+    {
+      "path": "styles/frameworks.css",
+      "sha256": "f029b58dd26a0b5a5ab9dea25c652a4b047ebacd4e076408c244b02e88bbac7b"
+    },
+    {
+      "path": "styles/ihep-framework.css",
+      "sha256": "90f7996b0a4a09fde26035c172be0aa757342a8e77da50d430878271e80cbd8a"
+    },
+    {
+      "path": "styles/index.css",
+      "sha256": "d0bb9eae8c9fbee2c3bba173fa7b0e974ebfc47086a273fdf0c6a5684b1f093d"
+    },
+    {
+      "path": "styles/jess-framework.css",
+      "sha256": "ded4af09895d75f19eeed1c4e0bb600f932df1df1fa333e43902158b1e024040"
+    },
+    {
+      "path": "styles/jess.css",
+      "sha256": "826bc8d7070178a394725d4ac11f2904ea4acc9015dc92d4bba73ee487fc9075"
+    },
+    {
+      "path": "styles/main.css",
+      "sha256": "10cbd95e4a4841e07d2f8611af01afe30ab9007f70cff2a3aa57faa9f814a193"
+    },
+    {
+      "path": "styles/mathematical-frameworks.css",
+      "sha256": "dec9dcd7c7c7e160cef4c77bcf8d15930a9812c4bcf6e8af501bfd5ac4412783"
+    },
+    {
+      "path": "styles/mission-valley-framework.css",
+      "sha256": "75a04e2eff8a620f2e64faf3b65bc86cee30042cf725ee76cccd4b373245bd50"
+    },
+    {
+      "path": "styles/mission-valley.css",
+      "sha256": "08d70282400dd0d48667524e0f0a054da99355a9c211a533f7c40be07af30fbe"
+    },
+    {
+      "path": "styles/neurodivergent-ai-project.css",
+      "sha256": "994c94d120d89b00978ed25ecaefab122ffa942c39d10cd85e7639ce61edbab8"
+    },
+    {
+      "path": "styles/neurodivergent-framework.css",
+      "sha256": "d742566111b2af82de085ecd8c5aa3edd10f3dfba48487fc94807ca76eabdaa6"
+    },
+    {
+      "path": "styles/neurodivergent.css",
+      "sha256": "e37cc34a617bf93d2ada18437a72b7b3bb0290c80090f13d01be10a95c42ad92"
+    },
+    {
+      "path": "styles/services.css",
+      "sha256": "91fc68a98e3030b2c569809663b71c28fec7c3dfa638fa66607cab62de8f116b"
+    },
+    {
+      "path": "styles/utilities.css",
+      "sha256": "dc073e6f93eae31d490e24a5a13f06d05b2a2304d80ca5588bc2606216d755c3"
+    },
+    {
+      "path": "test.html",
+      "sha256": "009fe8dc1c4c9ae68711d97b5ecf3fe2fb83395d2dcab2c4bf5fe4376131d6be"
+    },
+    {
+      "path": "web/api/auth-router.ts",
+      "sha256": "0741718e5d6c19991060bc246f5db814a0bd958e53d089b85c57c5147cbc4036"
+    },
+    {
+      "path": "web/api/boot.test.ts",
+      "sha256": "50dd5871b7589f8adf0701f78fea57052048b2be03c6a6f51e3de576393eff38"
+    },
+    {
+      "path": "web/api/boot.ts",
+      "sha256": "2b0b889fc34782028a13f0edc39fc36034b0a94078ed6246962939d801c82357"
+    },
+    {
+      "path": "web/api/contacts-router.ts",
+      "sha256": "e270a0d2355c893dd193514000c2196745426dc4ab485c18b2dbe38bc580c6a7"
+    },
+    {
+      "path": "web/api/context.ts",
+      "sha256": "b6b8e6e1ab58f0482d48817d297eb5e83356d7f23715c36a917521ca1f99f6d7"
+    },
+    {
+      "path": "web/api/kimi/auth.ts",
+      "sha256": "e739b199ff5679ccd61b65ebf07124c671d06a554fc86de1a128ecb05205d72a"
+    },
+    {
+      "path": "web/api/kimi/platform.ts",
+      "sha256": "3d8c5d609a8641877f7e26ce69fa5987ba5ea84425cd27394317dd187b0c094e"
+    },
+    {
+      "path": "web/api/kimi/session.ts",
+      "sha256": "478659cb9189fc814e9f508b41eb9eb0ba4cf0b76c4cf7f52847709a0ce06393"
+    },
+    {
+      "path": "web/api/kimi/types.ts",
+      "sha256": "cdb5cec7f668ea83841b2ad0eaeaf5b85965f72c39cf4ba3bf98297ac25cbe22"
+    },
+    {
+      "path": "web/api/lib/cookies.ts",
+      "sha256": "f7a010030fad3689ca38277c9d4193400486464cf3fd6e4c88cf5f6904815be4"
+    },
+    {
+      "path": "web/api/lib/env.ts",
+      "sha256": "c52fc532bcdd2d3d06b3be81466ce727374a20b061eb58dfdf9da7e081b16908"
+    },
+    {
+      "path": "web/api/lib/http.test.ts",
+      "sha256": "f284efd32ae408afb62559f535881564dbb69bbb4f361d1b73d68da038e6ae22"
+    },
+    {
+      "path": "web/api/lib/http.ts",
+      "sha256": "ff156957f336d7d398d0252883426718d03b4135e4b9dcc1a15618235ad302a6"
+    },
+    {
+      "path": "web/api/lib/vite.ts",
+      "sha256": "ba7c9068e75ef736d53024f34d07cb0793786e7d6db5ac0bc5663648a052ce89"
+    },
+    {
+      "path": "web/api/middleware.ts",
+      "sha256": "9e18f8dd53815bc859fd38280d88cb726f73f0c80ea8859d859c23a6086232cb"
+    },
+    {
+      "path": "web/api/notes-router.ts",
+      "sha256": "d905b66f55a85670da8981e25485c5b589af95c1c22b1d2dafae06bf1d0b9003"
+    },
+    {
+      "path": "web/api/projects-router.ts",
+      "sha256": "a67c3f4d7289b7928e6272d83166b1d5fa450adb6b299633b92a942d3a62134e"
+    },
+    {
+      "path": "web/api/queries/connection.ts",
+      "sha256": "935d3f79901082b54f4ae4292c4dfb9c8ceb402e9eea3e6f177bb7f401156e97"
+    },
+    {
+      "path": "web/api/queries/users.ts",
+      "sha256": "8ce74035f0b155e29a434708d72c9623527606bcd79a6959af00ef17b8b188a7"
+    },
+    {
+      "path": "web/api/router.ts",
+      "sha256": "9a11b1bddee61aa673fe781b43d39e609f3ca98c86e47bb461dfc8b006a71e68"
+    },
+    {
+      "path": "web/contracts/constants.ts",
+      "sha256": "1115a0ea08874a7d0ff3c534107ed247c2312a0cb64848dd1cccf0074ae0892d"
+    },
+    {
+      "path": "web/contracts/errors.ts",
+      "sha256": "823cdb78cfc45faa3077db9d2f5cd9e1bd8b8f87e5941e38daa6cde0f19d990b"
+    },
+    {
+      "path": "web/contracts/types.ts",
+      "sha256": "8044a9d7ba6ccddc93521309a8bdad928c0296100d6997fe2605f8d7c2388bea"
+    },
+    {
+      "path": "web/db/relations.ts",
+      "sha256": "85acb8ece8fbb5031fc56fa8c70338d9b8b06ef3b032391fff8532c6373c7186"
+    },
+    {
+      "path": "web/db/schema.ts",
+      "sha256": "43438dd8d73d114a15d1481b86e9c19b5c8c97ba928d2c860f3fda4c45114e3c"
+    },
+    {
+      "path": "web/db/seed.ts",
+      "sha256": "b3ac91aabf9774e9e2e552f6aad659680bda47e0ce5df5c6348363ee47d760b3"
+    },
+    {
+      "path": "web/drizzle.config.ts",
+      "sha256": "554769ef8024b45c332b68850ebe9a34c0b0deab819ca6ef269b164027c2d89a"
+    },
+    {
+      "path": "web/eslint.config.js",
+      "sha256": "4efe97b16d1200fac0eaf07aa00930a8668b1f96a0be1891ace8c1e712ff0ccb"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "9df680fd0f857b7ab681b3ac6021cf14ae949307f4106269e728c5277172d7b6"
+    },
+    {
+      "path": "web/package-lock.json",
+      "sha256": "2fc30b9117e68ef2a5b871f190e8812e7d78dda28bb3488320e6a7949c28805f"
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "be2915b18efc99b68abc56a147676877b3435a40fbeda6308164d0f7b9753cbd"
+    },
+    {
+      "path": "web/postcss.config.js",
+      "sha256": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27"
+    },
+    {
+      "path": "web/src/App.css",
+      "sha256": "a0715e0a09edbd0fbde65816a75e0fa0fc8b314c5260c0768c19bf3aac22621a"
+    },
+    {
+      "path": "web/src/App.tsx",
+      "sha256": "74d21afa9e216c12cc7767ce43e4bcc847e53d088e912f5b3d11b0c97e91e432"
+    },
+    {
+      "path": "web/src/components/AuthLayout.tsx",
+      "sha256": "a6b23e97c7d75f3db0e8e806f3e275d922d8254c1f67e9b639a032d82bb9599e"
+    },
+    {
+      "path": "web/src/components/AuthLayoutSkeleton.tsx",
+      "sha256": "aa6c35cd632c36c36d2e0830c064703d848f0cd02c0c6ce488a9f3fafe5a19e4"
+    },
+    {
+      "path": "web/src/components/FlowField.tsx",
+      "sha256": "c8e384738c9154ff0ef11351741698caa4c19b16a895b149a0a97683eefe2d63"
+    },
+    {
+      "path": "web/src/components/GraphView.tsx",
+      "sha256": "d3639fbf400c1e5d366bab2a2a066cb01214701fef0ef3f41d86a0df650641c7"
+    },
+    {
+      "path": "web/src/components/MoonPhase.tsx",
+      "sha256": "4bdf2a26ce7dcd8d73989f5548d8d18e4001ac66672c36426f4c946b0ffcc237"
+    },
+    {
+      "path": "web/src/components/MoonlitRipple.tsx",
+      "sha256": "e51a32b6ffc1f289a6a6b3c1d5abbcb082beb0e71c3ffa855e084ab7a315de55"
+    },
+    {
+      "path": "web/src/components/NoteEditor.tsx",
+      "sha256": "35252ec4a43cf2eaef8b6fa7877c4a02bc1b1f97fb2c7eceff739667b2e414eb"
+    },
+    {
+      "path": "web/src/components/RainOnGlass.tsx",
+      "sha256": "4be82b18922596a4d9482ee47f251d3aae2610de86e871981aaaf5997aec5c9c"
+    },
+    {
+      "path": "web/src/components/Sidebar.tsx",
+      "sha256": "5388bd27d22141cce7231d34a72a3a38025bd8a326a804c19247b2e5b4ad5d1e"
+    },
+    {
+      "path": "web/src/components/custom/Footer.tsx",
+      "sha256": "ea528c7187a797f1f5e3c73fbebea57cdf6b90121c8687ca058c04876288e88f"
+    },
+    {
+      "path": "web/src/components/custom/LissajousBackground.tsx",
+      "sha256": "3973154ff97c4e6e8d8b63e1f9d9a8538ee8e3814a50dc3655307cf5fc8fa675"
+    },
+    {
+      "path": "web/src/components/custom/Navigation.tsx",
+      "sha256": "1c79106977712bece05c99644c90b2980ec52d99d9628de64c331e2f29ba1c9a"
+    },
+    {
+      "path": "web/src/components/ui/accordion.tsx",
+      "sha256": "1e00288c7eee72380002164ea3ff7589df5d92f2f1b8c7aa5077596ef680acdb"
+    },
+    {
+      "path": "web/src/components/ui/alert-dialog.tsx",
+      "sha256": "229dac61c94bad08afb90a9a70a80d654d89433d739fd5f20b1e6ce2b42769c7"
+    },
+    {
+      "path": "web/src/components/ui/alert.tsx",
+      "sha256": "49d8311589b810b106aada8ef7b13f70b2b1f68cfce4e1458b7f31a191f420e9"
+    },
+    {
+      "path": "web/src/components/ui/aspect-ratio.tsx",
+      "sha256": "6a75117416aa89200cf31e8d61643b428e812f479caea857c80004b26d893e79"
+    },
+    {
+      "path": "web/src/components/ui/avatar.tsx",
+      "sha256": "e637ab3522c01631eac2e456588ef301314e2bb7940ebf7cd96e698a868d47bc"
+    },
+    {
+      "path": "web/src/components/ui/badge.tsx",
+      "sha256": "5f71b65a58a7663874c540048485fa70ff76b6705c2c074001a9297450db3b22"
+    },
+    {
+      "path": "web/src/components/ui/breadcrumb.tsx",
+      "sha256": "22f3f4c13ed1085c4131379bfccc6fb173a474f861636bc2736506820153aa08"
+    },
+    {
+      "path": "web/src/components/ui/button-group.tsx",
+      "sha256": "90f574b7dbdc97b728fd1730fc4f553b8f3c370ae4ebaa7c2f64db017dff2528"
+    },
+    {
+      "path": "web/src/components/ui/button-variants.ts",
+      "sha256": "7b300c12717d7dc39b1b66519e57a4cb984f7e10023d625a63c0c7be3abe06ea"
+    },
+    {
+      "path": "web/src/components/ui/button.tsx",
+      "sha256": "db8fca099462a49b47eb7b26c47ea558b70dfb0121a71097dd64825fcd28eeec"
+    },
+    {
+      "path": "web/src/components/ui/calendar.tsx",
+      "sha256": "452f0fc11921b9daa8452579f15d41a8498008e3a4f18a1946fce2c8f0dc5d5f"
+    },
+    {
+      "path": "web/src/components/ui/card.tsx",
+      "sha256": "2040cdff27cd1ed771e0ebbd15abcd73d31f2f1e4be6664bd6816fffd2a87476"
+    },
+    {
+      "path": "web/src/components/ui/carousel.tsx",
+      "sha256": "3b6ad0879a09a6e28af3cff464039a60218d7b1ba3b4b72b2db7e2a522a85a82"
+    },
+    {
+      "path": "web/src/components/ui/chart.tsx",
+      "sha256": "39a2fde544144e0ed0e3e7f76eb3f3988f570f849f30f62208c6f3e2fc4e3e4f"
+    },
+    {
+      "path": "web/src/components/ui/checkbox.tsx",
+      "sha256": "a8292972a5b81eff164f621ac0bb66f4ed4419d1599e2d4901968e216574677f"
+    },
+    {
+      "path": "web/src/components/ui/collapsible.tsx",
+      "sha256": "661444318605c90d19e47e4d21289a68b4c5f7f01782be70dafa80d3f7a4cd08"
+    },
+    {
+      "path": "web/src/components/ui/command.tsx",
+      "sha256": "416cdc19eb9e7301b51f9665b4f1a797534769a6bb58a563808979f460b0b8a2"
+    },
+    {
+      "path": "web/src/components/ui/context-menu.tsx",
+      "sha256": "70e547a9bececcc98adf2fbfb2cae05c99179707ab0edb1ddfb5d2de329dab42"
+    },
+    {
+      "path": "web/src/components/ui/dialog.tsx",
+      "sha256": "6333f1124e85ff25bce5061ac9ab5981e5346782d5535c9dfeeb51b2d535a7cc"
+    },
+    {
+      "path": "web/src/components/ui/drawer.tsx",
+      "sha256": "0c9464ed4f95207ff6ec0b8f433f550388ea0fe57fecd36bbe100b084ee46a3e"
+    },
+    {
+      "path": "web/src/components/ui/dropdown-menu.tsx",
+      "sha256": "ba022169876b487c849d046ac577654ab61a4cfba158305c8790c572b704ed9e"
+    },
+    {
+      "path": "web/src/components/ui/empty.tsx",
+      "sha256": "584b491f9eb69f8041b3d3732a4d139f5af01de19a00b7a97656c7af7a78716a"
+    },
+    {
+      "path": "web/src/components/ui/field.tsx",
+      "sha256": "e9dcb51b16e5f235bdf23a0b4a092e55c05b2bad08a83126ac675b72aae5380d"
+    },
+    {
+      "path": "web/src/components/ui/form.tsx",
+      "sha256": "2eee93bc99823745d1016fd6f50dacb8e57cd06a8c6f3d7c0fce170a574ba515"
+    },
+    {
+      "path": "web/src/components/ui/hover-card.tsx",
+      "sha256": "031f6a309d87c8e42a2282fccc277dde75e373de8c93dad881582c9dc13e05d0"
+    },
+    {
+      "path": "web/src/components/ui/input-group.tsx",
+      "sha256": "c0df02569e483db8ee86bd51b3b392a1ba62b276604d8c7ea90a9efc5faa9e25"
+    },
+    {
+      "path": "web/src/components/ui/input-otp.tsx",
+      "sha256": "7fd7ed5273f849cde558238148ee1bbae729aa1149407c7c732b6c65906933d2"
+    },
+    {
+      "path": "web/src/components/ui/input.tsx",
+      "sha256": "56b7fd30208addbcc2468cfda4f5bc0a55342211deaab61ee35b1c352b1622f1"
+    },
+    {
+      "path": "web/src/components/ui/item.tsx",
+      "sha256": "6d64b756260749245b3a1f292e2aaf2774d7ec0b8bb99403eb8c1be31bd26900"
+    },
+    {
+      "path": "web/src/components/ui/kbd.tsx",
+      "sha256": "886e04c83aaa016dfce924e461aa38aa68a9f5c83bdaedd6209dc358c32a8f22"
+    },
+    {
+      "path": "web/src/components/ui/label.tsx",
+      "sha256": "9ec42c8a57e82311118b794318409ee02b2cebfa49ba6cce8457cff6448cd471"
+    },
+    {
+      "path": "web/src/components/ui/menubar.tsx",
+      "sha256": "b4be4da586ce1288e8259b1e760a9e317eb0ee9183548c762d8b2a222bbdb3e5"
+    },
+    {
+      "path": "web/src/components/ui/navigation-menu.tsx",
+      "sha256": "8df7770b03c2655197629ac91d7dbc8f1f1dd268a8f05d7b6c86dad875b78e03"
+    },
+    {
+      "path": "web/src/components/ui/pagination.tsx",
+      "sha256": "61407be753fcffab6721b9f759637ae4baa97c13c974c4e49fb2b6284d0be786"
+    },
+    {
+      "path": "web/src/components/ui/popover.tsx",
+      "sha256": "29a217781737bbf5c430859b3de46097a44ada81c4143c2d05543d2167de0ee1"
+    },
+    {
+      "path": "web/src/components/ui/progress.tsx",
+      "sha256": "9e36ca3f10bc56b69058d8edd342832b72c8c1b2d36cd142a0decb2445c3b724"
+    },
+    {
+      "path": "web/src/components/ui/radio-group.tsx",
+      "sha256": "b12ca5cef859dd75b274337234bae66e413b0f97845243254a1dedcb2d7a7237"
+    },
+    {
+      "path": "web/src/components/ui/resizable.tsx",
+      "sha256": "4634b0a700b91e5d422babc1f068b6d145b5f000c8aff62d5cfc9b5711fbff73"
+    },
+    {
+      "path": "web/src/components/ui/scroll-area.tsx",
+      "sha256": "1c5d0b242d0513848f4bfa9b57ba7f438d9b1120617029941bfaa137196ecead"
+    },
+    {
+      "path": "web/src/components/ui/select.tsx",
+      "sha256": "68fc754d3042f9fec3406895845e6fcc05d44f93a049478a9d3c706919100ebe"
+    },
+    {
+      "path": "web/src/components/ui/separator.tsx",
+      "sha256": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8"
+    },
+    {
+      "path": "web/src/components/ui/sheet.tsx",
+      "sha256": "fbe9b257fd95b9865e1aba651489899c959ed5c16cb8493fe8c2733f83b92ee1"
+    },
+    {
+      "path": "web/src/components/ui/sidebar.tsx",
+      "sha256": "e3140d3a594c9907cb1744a44cd597f019456c764ad16cb642324bf9856da760"
+    },
+    {
+      "path": "web/src/components/ui/skeleton.tsx",
+      "sha256": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c"
+    },
+    {
+      "path": "web/src/components/ui/slider.tsx",
+      "sha256": "640996327017c3977e3c61eee8ec55230fa0bec509d0f4b44bdc9acdd8eca138"
+    },
+    {
+      "path": "web/src/components/ui/sonner.tsx",
+      "sha256": "a3868f2a8aafd8e2dc96b7ae145009939e9d8723cbb5a4b61d7b7d9bed9df478"
+    },
+    {
+      "path": "web/src/components/ui/spinner.tsx",
+      "sha256": "3e6e6e8d37fb4069f8e43e55318f8db06fbc36e6c8be0096da3c9337c1c798b9"
+    },
+    {
+      "path": "web/src/components/ui/switch.tsx",
+      "sha256": "17f2390d98e8ce4d9e90155eac1918266914d6a9ada7c276b5d1c917cef0e969"
+    },
+    {
+      "path": "web/src/components/ui/table.tsx",
+      "sha256": "95e3ef5db88b3bbfb68eed12f341fb942e40ca815f4342e1d5dbc8c8d47c783d"
+    },
+    {
+      "path": "web/src/components/ui/tabs.tsx",
+      "sha256": "e8469e599381cf021ce751c27cca3d8cb06440a45665ca9c2ef2efb0acef1fd9"
+    },
+    {
+      "path": "web/src/components/ui/textarea.tsx",
+      "sha256": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4"
+    },
+    {
+      "path": "web/src/components/ui/toggle-group.tsx",
+      "sha256": "0c460cff521919325b95a679755924f59ab9dbdd81937010ec00035422ae34d8"
+    },
+    {
+      "path": "web/src/components/ui/toggle-variants.ts",
+      "sha256": "de28533af71a1fe843fd4b4410015f7d45bbe4f1e03cc2e25e9e11771a3c1881"
+    },
+    {
+      "path": "web/src/components/ui/toggle.tsx",
+      "sha256": "edaae8119b555f5b427cfde33ca63820416f3094d2491bad1076353d68f4f558"
+    },
+    {
+      "path": "web/src/components/ui/tooltip.tsx",
+      "sha256": "cbc12f4086448f8a307ed5fbb160f79467c84a44c48ca0dbd2c62e39a2db6f5d"
+    },
+    {
+      "path": "web/src/config.ts",
+      "sha256": "843d4eb30ede9e11764cecefc6f3d5ab4253f2294f9fcae6e63110d12e40dba0"
+    },
+    {
+      "path": "web/src/const.ts",
+      "sha256": "f46e9241d92cd3a39ae007ebe69160e6949153ccdbea3590b0d14a0b0deb8ec7"
+    },
+    {
+      "path": "web/src/hooks/use-mobile.ts",
+      "sha256": "9536fe9d798f320bd77ed65a3ae0be9d227a67ab44cc6ccabe40c70e3cb7bd67"
+    },
+    {
+      "path": "web/src/hooks/use-sidebar.ts",
+      "sha256": "15f9ff65c79133b830ae0ed371f37c02789e6fcecb825ad365d7d8741a3c10c8"
+    },
+    {
+      "path": "web/src/hooks/useAuth.ts",
+      "sha256": "40bd8644db1b8d15133e4cb6647075a338a6b679a502e6175c898ce18ceb993a"
+    },
+    {
+      "path": "web/src/hooks/useNotes.ts",
+      "sha256": "b56d3335efc2d86857f5a213682aa4e7b0e32baed211db5b9ff6ffaf5b23cc56"
+    },
+    {
+      "path": "web/src/index.css",
+      "sha256": "4305d0e27617750dfd801f3681017720383c02eb7fde412739b88665b9d9a115"
+    },
+    {
+      "path": "web/src/lib/trpc.ts",
+      "sha256": "2932a4cebb6977f65bab2b36dbe0cab9dfe25b1238b555835a1bb14713329f6d"
+    },
+    {
+      "path": "web/src/lib/utils.ts",
+      "sha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "sha256": "1ecd019ade7ed7cd3784b1f8115d1d6cd9306726868e0f466aa2cc6e7f1e1368"
+    },
+    {
+      "path": "web/src/pages/Home.tsx",
+      "sha256": "a5bce711417781cbdd2ee0426eb5eca10120f263dd054c4a43ac1b7b6d071df5"
+    },
+    {
+      "path": "web/src/pages/Login.tsx",
+      "sha256": "406cc32af9b312238f148af7e06adc8d56d678fe5db88b0a70df0f69f487037a"
+    },
+    {
+      "path": "web/src/pages/NotFound.tsx",
+      "sha256": "31222cf9efae454f03320317db1385c2314904fa1b8fe508417e9d7538ce741f"
+    },
+    {
+      "path": "web/src/providers/trpc.tsx",
+      "sha256": "8cb535cbd1e9a097872e493e4220ae4822af0752bf5cdda9086c0e18b7b4e045"
+    },
+    {
+      "path": "web/src/sections/ArchiveProjects.tsx",
+      "sha256": "2e2e64f1df836452ff821ab5425be3f21a607f03f4316a5912746fded776f9bd"
+    },
+    {
+      "path": "web/src/sections/Contact.tsx",
+      "sha256": "0207127acf542f67aaea96e88acf39fd0c6dc9e09cad4f9874d25ef0f82722aa"
+    },
+    {
+      "path": "web/src/sections/FeaturedProjects.tsx",
+      "sha256": "ab885cbdd1332f930d367a6036f7c6ec52178ea65d6adcfa219193b18512f484"
+    },
+    {
+      "path": "web/src/sections/Frameworks.tsx",
+      "sha256": "b84f4b64106d33ceb8f91a9f64144adf7a8b440ee8228364564ab10f5b35ee3f"
+    },
+    {
+      "path": "web/src/sections/Hero.tsx",
+      "sha256": "b38bb1958fa62dd2be12349526b6f77403631a412fe55fac5c930c8c55f434b5"
+    },
+    {
+      "path": "web/src/sections/Services.tsx",
+      "sha256": "5089f5b3d65c563adaf55f24be1734d45af5ea0c5dfa335e7a192e683f5adefe"
+    },
+    {
+      "path": "web/src/store.ts",
+      "sha256": "ba248bb33e196499db9798f350f5808814c4e6e96ad43a0a3afd17674ad1175f"
+    },
+    {
+      "path": "web/src/types.ts",
+      "sha256": "155917f827c11ab1fdc33564254d0f5e1658ff9e0ec1c7e654d9716f77341761"
+    },
+    {
+      "path": "web/src/utils/linkParser.ts",
+      "sha256": "e757712368405a33dad2d57d358d489dd37111a90caa37d7d47427d71b40b3ac"
+    },
+    {
+      "path": "web/tailwind.config.js",
+      "sha256": "149b62bbe6c8c83d2f3dfb3196bbdb309156a63a7a289acc12f6c9066c763752"
+    },
+    {
+      "path": "web/vite.config.ts",
+      "sha256": "d9b910dbd12644b976f1965b14f56e1eb36f1e61ac15540bdb854e847e1e78d5"
+    },
+    {
+      "path": "web/vitest.config.ts",
+      "sha256": "51c9c14194c764e83a1a9552fbdcce719cd4604ada3d8f4132bc1353b214baee"
+    }
+  ]
+}

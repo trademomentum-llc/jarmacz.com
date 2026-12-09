@@ -1,11 +1,8 @@
-import { createTRPCReact } from "@trpc/react-query";
+import { trpc } from "@/lib/trpc";
 import { httpBatchLink } from "@trpc/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import superjson from "superjson";
-import type { AppRouter } from "../../api/router";
 import type { ReactNode } from "react";
-
-export const trpc = createTRPCReact<AppRouter>();
 
 const queryClient = new QueryClient();
 const trpcClient = trpc.createClient({

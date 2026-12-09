@@ -124,7 +124,7 @@ export default function Home() {
           <div className="innovation-card">
             <span className="innovation-tag">Cybersecurity × IoT</span>
             <h3>JESS | Secure WBAN/BACnet Pipeline</h3>
-            <p>Joint Ethics on Safety & Standards for validated OSI Layer secured transmission across Wireless Body Area Networks and Building Automation systems. NIST SP 800-207 Zero Trust architecture protecting first responder biometric data.</p>
+            <p>Joint Ethics on Safety &amp; Standards for validated OSI Layer secured transmission across Wireless Body Area Networks and Building Automation systems. NIST SP 800-207 Zero Trust architecture protecting first responder biometric data.</p>
             
             <div className="math-framework">
               <h4>Security Framework Integration:</h4>
@@ -203,7 +203,7 @@ export default function Home() {
 
       {/* Services Section */}
       <section id="services">
-        <h2>Strategic Services & Consulting</h2>
+        <h2>Strategic Services &amp; Consulting</h2>
         <p className="section-summary">
           Transform your organization's AI capabilities and strategic documentation with battle-tested frameworks and novel methodologies. Each engagement delivers measurable outcomes backed by rigorous mathematics and real-world validation.
         </p>
