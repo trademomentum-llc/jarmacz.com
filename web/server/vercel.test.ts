@@ -1,7 +1,7 @@
 import { Server } from "node:net";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-let handler: typeof import("../api/index").default;
+let handler: typeof import("../api/index.js").default;
 const listen = vi.spyOn(Server.prototype, "listen");
 
 beforeAll(async () => {
@@ -12,7 +12,7 @@ beforeAll(async () => {
   vi.stubGlobal("fetch", vi.fn(() => {
     throw new Error("These requests must not contact external services");
   }));
-  handler = (await import("../api/index")).default;
+  handler = (await import("../api/index.js")).default;
 });
 
 afterAll(() => {

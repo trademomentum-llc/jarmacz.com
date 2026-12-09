@@ -3,5 +3,5 @@ export type {
   projects, Project, InsertProject,
   contacts, Contact, InsertContact,
   notes, Note, InsertNote,
-} from "../db/schema";
-export * from "./errors";
+} from "../db/schema.js";
+export * from "./errors.js";

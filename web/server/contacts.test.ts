@@ -1,6 +1,6 @@
 import { put } from "@vercel/blob";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import app from "./app";
+import app from "./app.js";
 
 vi.mock("@vercel/blob", () => ({ put: vi.fn(async () => ({})) }));
 

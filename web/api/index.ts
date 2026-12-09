@@ -1,4 +1,4 @@
-import app from "../server/app";
+import app from "../server/app.js";
 
 // Vercel's Node.js runtime owns the listener; importing this handler opens none.
 export default {

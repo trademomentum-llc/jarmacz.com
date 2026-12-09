@@ -1,5 +1,5 @@
-import { getDb } from "../server/queries/connection";
-import { projects } from "./schema";
+import { getDb } from "../server/queries/connection.js";
+import { projects } from "./schema.js";
 
 const SEED_PROJECTS = [
   // 5 NEW FEATURED PROJECTS

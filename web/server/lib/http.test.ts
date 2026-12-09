@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HttpClient } from "./http";
+import { HttpClient } from "./http.js";
 
 describe("HTTP client request lifecycle", () => {
   beforeEach(() => vi.useFakeTimers());

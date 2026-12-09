@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { put } from "@vercel/blob";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { createRouter, publicQuery } from "./middleware";
-import { env } from "./lib/env";
+import { createRouter, publicQuery } from "./middleware.js";
+import { env } from "./lib/env.js";
 
 export const contactsRouter = createRouter({
   submit: publicQuery
