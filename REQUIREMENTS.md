@@ -28,3 +28,17 @@ Restore the repository checks and remediate all 87 open npm Dependabot alerts ob
 ## Limits
 
 No feature redesign, alert dismissal, scan suppression, review impersonation, or unverified secret-rotation claim. Browser interaction was unavailable during local verification; recorded evidence covers automated source, API, rendering, build, and asset checks. Production database, OAuth, and SMTP integrations were not contacted.
+
+## Current scope: deployment without containers and contact backend
+
+The user selected the existing Vercel project for the API, confirmed there is no existing database/authentication setup, and requested a backend for form submissions. This adds the following scope to the completed security recovery:
+
+- NC1: Remove unused Docker build/ignore files and obsolete container deployment claims. CI and supported native commands require no container engine.
+- NC2: Keep the existing Vercel project and public domains. Route API requests to one Node.js function; preserve frontend route and asset behavior.
+- NC3: Separate import-safe Hono application code from standalone Node startup. API internals/tests must not become independent Vercel functions.
+- NC4: Save validated contact submissions to private Vercel Blob storage. Return success only after persistence; expose only a receipt. Preserve the public form and existing direct contact details. No visitor login or email notification service is introduced.
+- NC5: Keep storage credentials server-only and separate preview/development records from the production inbox. Optional unconfigured MySQL/OAuth features must not prevent public routes from starting.
+- NC6: Record current deployment/operations and the no-container policy. Preserve existing authentication boundaries, Flask rate limits, sibling sealed specifications, and advanced CodeQL.
+- NC7: Fresh audits, lint/types/tests/builds, native smoke checks, strict source/secret scans, signed publication, current-head CI, preview verification, and post-merge production checks must pass. Verify one synthetic stored submission and remove only that test record. Record any unavailable check explicitly.
+
+Provider-managed internal infrastructure is outside the repository's control. This requirement governs the application's build, runtime, and deployment configuration. Existing Vercel usage billing applies; no plan upgrade or unrelated service is authorized.

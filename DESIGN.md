@@ -13,3 +13,11 @@ The HTTP client clears its timeout on every completion path, including network e
 The advanced CodeQL workflow remains active. The conflicting GitHub default setup was removed, and Dependabot was resumed separately from this source patch. At the user's request, jarmacz.com requires zero reviewer approvals and no independent last-push approval; other effective protections and other repositories' approval rules are preserved.
 
 REQUIREMENTS.md owns acceptance criteria. TECHNICAL.md records commands and versions. artifacts/jarmacz-publication-readiness.json records the tested input hashes and observed results. Publication, merge, deployment, and alert closure are distinct outcomes.
+
+## Vercel API and contact persistence
+
+The API implementation moves to `web/server/` so Vercel creates only the intended `web/api/index.ts` function. That function exports a Web-standard fetch handler around Hono. Vite development imports the same application; `server/boot.ts` owns the standalone listener and static-file serving. Explicit API rewrites precede SPA fallback.
+
+Configuration is validated lazily at the feature boundary. Public health and API errors need no MySQL/OAuth credentials; authenticated routes retain their existing checks. The contact mutation uses private Vercel Blob storage, with generated receipt paths and environment prefixes. Only an acknowledged write produces success. Storage failures produce a JSON service error and no success receipt; logs exclude submitted content and credentials. There is no public read/list API for submissions. Existing template database/authentication modules remain unconfigured.
+
+REQUIREMENTS.md owns the NC criteria. docs/DEPLOYMENT.md describes inbox operations, environment configuration, native alternatives, and rollback. The removed Dockerfile was not used by the existing Vercel build.

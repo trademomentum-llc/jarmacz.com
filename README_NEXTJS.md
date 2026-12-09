@@ -1,6 +1,6 @@
 # jarmacz.com - Next.js Serverless Site
 
-This site has been migrated to **Next.js 16** with React 19 and TypeScript, configured for serverless deployment on Vercel.
+This root-level **Next.js 16** implementation uses React 19 and TypeScript. It is an alternative source variant. The current Vercel project deploys the Vite application in `web/`; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the active deployment. Both variants run without Docker.
 
 ## Quick Start
 
@@ -38,8 +38,7 @@ jarmacz.com/
 │   ├── images/              # Images
 │   └── docs/                # PDF documents
 ├── next.config.js           # Next.js configuration
-├── tsconfig.json            # TypeScript configuration
-└── vercel.json              # Vercel deployment config
+└── tsconfig.json            # TypeScript configuration
 ```
 
 ## Features
@@ -55,7 +54,9 @@ jarmacz.com/
 
 ## Deployment
 
-### Deploy to Vercel
+### Optional deployment of this alternative
+
+These instructions create a separate root-level Next.js deployment. Do not repoint the existing `jarmacz-com` project away from `web/` when following them.
 
 1. **Connect Repository**:
    ```bash

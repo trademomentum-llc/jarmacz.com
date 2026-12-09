@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-let app: typeof import("./boot").default;
+let app: typeof import("./app").default;
 
 beforeAll(async () => {
   vi.stubEnv("NODE_ENV", "test");
@@ -12,7 +12,7 @@ beforeAll(async () => {
   vi.stubGlobal("fetch", vi.fn(() => {
     throw new Error("Smoke tests must not contact external services");
   }));
-  app = (await import("./boot")).default;
+  app = (await import("./app")).default;
 });
 
 afterAll(() => {

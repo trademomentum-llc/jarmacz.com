@@ -121,7 +121,7 @@ export default function Contact() {
             <div className="flex items-center gap-4 py-8">
               <CheckCircle size={20} className="text-green-600" />
               <div>
-                <p className="text-black font-medium">Message sent successfully</p>
+                <p className="text-black font-medium">Message received</p>
                 <p className="text-black/50 text-sm">
                   Thank you for reaching out. I'll be in touch soon.
                 </p>
@@ -138,6 +138,7 @@ export default function Contact() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
+                  maxLength={255}
                   className="form-input text-black"
                   required
                 />
@@ -152,6 +153,7 @@ export default function Contact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@email.com"
+                  maxLength={320}
                   className="form-input text-black"
                   required
                 />
@@ -165,6 +167,7 @@ export default function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project..."
+                  maxLength={10000}
                   rows={5}
                   className="form-input text-black resize-none"
                   required

@@ -1,14 +1,26 @@
-import { ErrorMessages } from "@contracts/constants";
+import { ErrorMessages } from "../contracts/constants";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import type { TrpcContext } from "./context";
+import { MissingConfigurationError } from "./lib/env";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
 });
 
 export const createRouter = t.router;
-export const publicQuery = t.procedure;
+const configuredProcedure = t.procedure.use(async ({ next }) => {
+  const result = await next();
+  if (!result.ok && result.error.cause instanceof MissingConfigurationError) {
+    throw new TRPCError({
+      code: "SERVICE_UNAVAILABLE",
+      message: "This service is not configured. Please try again later.",
+    });
+  }
+  return result;
+});
+
+export const publicQuery = configuredProcedure;
 
 const requireAuth = t.middleware(async (opts) => {
   const { ctx, next } = opts;
@@ -38,5 +50,5 @@ function requireRole(role: string) {
   });
 }
 
-export const authedQuery = t.procedure.use(requireAuth);
+export const authedQuery = configuredProcedure.use(requireAuth);
 export const adminQuery = authedQuery.use(requireRole("admin"));

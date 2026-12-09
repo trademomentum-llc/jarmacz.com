@@ -35,7 +35,13 @@ This repository contains the complete website and backend infrastructure for **J
 
 ---
 
-## Technical Stack
+## Current deployment
+
+The public site runs from `web/` on the existing Vercel project `jarmacz-com`, using Vite/React and a Node.js Hono API. Contact messages are stored in private Vercel Blob storage. This site has no Docker build or runtime dependency.
+
+Use [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for current deployment, contact inbox access, environment variables, and native development commands. The root Next.js implementation is an alternative; the static HTML, Flask, and cPanel instructions below describe the older site.
+
+## Legacy static/Flask technical stack
 
 ### Frontend Architecture
 
@@ -60,7 +66,7 @@ gunicorn==21.2.0          # WSGI HTTP server
 python-dotenv==1.0.0      # Environment variable management
 ```
 
-### Infrastructure
+### Historical cPanel infrastructure
 
 - **Server:** 162.215.85.33
 - **Domain:** jarmacz.com

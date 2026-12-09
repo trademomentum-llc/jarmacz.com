@@ -24,9 +24,9 @@ The actual content of the website should match the user's query.
 All editable content lives in **two** places:
 
 1. **`src/config.ts`** — every UI string (site title, header labels, sidebar copy, editor placeholders, graph labels, moon phase labels, background option labels + solid-color swatches), and the `starterNotes` array (shown to unauthenticated visitors and used as the localStorage fallback).
-2. **`api/notes-router.ts`** — the **server-side** `STARTER_NOTES` array at the top of the file, auto-seeded into MySQL for every new user on their first sign-in.
+2. **`server/notes-router.ts`** — the **server-side** `STARTER_NOTES` array at the top of the file, auto-seeded into MySQL for every new user on their first sign-in.
 
-You MUST keep the two starter-note arrays in sync. If the user is signed-in, they only ever see the MySQL-seeded `STARTER_NOTES` from `api/notes-router.ts`; unauthenticated visitors see `starterNotes` from `src/config.ts`. If the two drift, the template will feel inconsistent.
+You MUST keep the two starter-note arrays in sync. If the user is signed-in, they only ever see the MySQL-seeded `STARTER_NOTES` from `server/notes-router.ts`; unauthenticated visitors see `starterNotes` from `src/config.ts`. If the two drift, the template will feel inconsistent.
 
 Do NOT modify component logic, Tailwind classes, or the shader / canvas backgrounds unless fixing a real bug. The liquid-glass UI, the four procedural backgrounds, the moon widget, and the D3 graph are all load-bearing visuals.
 
@@ -127,7 +127,7 @@ export const starterNotes: StarterNote[] = [
 ]
 ```
 
-`api/notes-router.ts`:
+`server/notes-router.ts`:
 
 ```ts
 const STARTER_NOTES = [
@@ -158,11 +158,11 @@ Starter notes auto-seed on first `notesRouter.list()` call for a user whose note
 
 ## Auth
 
-- **Kimi OAuth** is the only auth flow. The login button is in the header; after Kimi redirects back, `api/auth-router.ts` upserts the user row keyed by `unionId` and returns a session.
+- **Kimi OAuth** is the only auth flow. The login button is in the header; after Kimi redirects back, `server/auth-router.ts` upserts the user row keyed by `unionId` and returns a session.
 - Unauthenticated visitors can still use the app — notes are stored in `localStorage` (using the key from `storageConfig.notesKey`) and show the `starterNotes` sample set.
 - On successful sign-in the frontend calls `notesRouter.list`, which triggers starter-note seeding if the user's server-side note count is 0.
 
-Do not remove `api/kimi/`, `api/auth-router.ts`, or `api/middleware.ts` — the whole auth chain depends on them.
+Do not remove `server/kimi/`, `server/auth-router.ts`, or `server/middleware.ts` — the whole auth chain depends on them.
 
 ## Design Reference
 
@@ -198,9 +198,13 @@ Do not remove `api/kimi/`, `api/auth-router.ts`, or `api/middleware.ts` — the 
 
 ## Important Notes
 
-- **Fullstack**: `api/`, `db/`, `contracts/`, `Dockerfile`, `tsconfig.server.json`, `vitest.config.ts`, `drizzle.config.ts`, `.backend-features.json` and `.env.example` are all part of this template.
+- **Fullstack**: `server/`, `db/`, `contracts/`, `tsconfig.server.json`, `vitest.config.ts`, `drizzle.config.ts`, `.backend-features.json` and `.env.example` are all part of this template.
 - `.backend-features.json` declares `["auth", "db"]` — `backend-building --template` will pick this up.
 - `.env.example` documents every required environment variable — the app will not start without `DATABASE_URL` etc.
-- Content changes go through `src/config.ts` and `api/notes-router.ts`. Do NOT hard-code strings into components.
+- Content changes go through `src/config.ts` and `server/notes-router.ts`. Do NOT hard-code strings into components.
 - The two starter-note arrays (client `starterNotes` vs server `STARTER_NOTES`) MUST be kept in sync.
 - Wiki-link target titles must match a note's `title` (case-insensitive) for resolution to work. Every `[[link]]` you write in content should point to a note that exists in the same starter set.
+
+## Deployment scope
+
+This file describes the retained notes template. The live portfolio and private contact backend are documented in [README.md](README.md) and [the deployment guide](../docs/DEPLOYMENT.md). Internal backend files live in `server/`; `api/index.ts` is the sole Vercel function entry point. No container build or runtime is supported.
