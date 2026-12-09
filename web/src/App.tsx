@@ -11,7 +11,7 @@ import Services from "./sections/Services";
 import Contact from "./sections/Contact";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
-import { trpc } from "./providers/trpc";
+import { trpc } from "./lib/trpc";
 import type { Project } from "./sections/FeaturedProjects";
 
 // Static fallback data in case DB is unavailable

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { trpc } from '@/providers/trpc';
+import { trpc } from '@/lib/trpc';
 import type { Note } from '@/types';
 
 export function useNotes() {

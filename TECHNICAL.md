@@ -1,0 +1,35 @@
+# Security recovery technical reference
+
+Repository: trademomentum-llc/jarmacz.com. Integration base: f4292a792130f03b7276810428907481f242e2e5. Existing PR #24 head before recovery: b3c0536d4ee925748bd6a991ae3abbe30b7c10aa. Dependency inputs incorporate the unpublished candidate 77a4f1040d1f2462580989270588689d2f7d1e80 and update its minimatch override to 11.0.10.
+
+Validation used Node 26.14.0, npm 11.21.3, and Python 3.15.2. Root requires Node >=20.9; web tooling requires a compatible current Node runtime. Lockfiles and evidence hashes identify the actual installed graph.
+
+## Selected dependency versions
+
+- Root: Next.js 16.4.6; Biome 2.6.6; postcss >=8.5.23 and nanoid >=3.3.18 overrides.
+- Web: @hono/node-server 2.1.11, hono 4.13.16, react-router 7.18.5, katex 0.18.2, vite 7.3.7, vitest 4.1.12, cross-spawn 7.1.2, and scoped minimatch 11.0.10.
+- Other updated dependency paths are described by the complete lockfiles and public advisory mapping in the evidence record.
+
+## Verification commands
+
+```sh
+npm ci
+npm audit --json
+npm run lint
+npm run typecheck
+npm run build
+npm --prefix web ci
+npm --prefix web audit --json
+npm --prefix web audit --omit=dev --json
+npm --prefix web run lint
+npm --prefix web run check
+npm --prefix web test
+npm --prefix web run build
+python3 -m unittest discover -s api/tests -v
+```
+
+Install api/requirements.txt in a virtual environment before running the Flask tests. Tests use normal health/API calls and mocked HTTP requests; no production credentials are needed. See docs/SECURITY_RECOVERY.md for the Flask development binding and environment variables.
+
+Development and production smoke checks use allocated loopback ports and dummy environment values pointing at .invalid hosts or an unused local database port. The production harness restricts the listener to loopback without altering the built application. It checks HTML, JSON 404, public ping, unauthenticated user response, client-side route fallback, JavaScript, KaTeX CSS/font assets, and port closure.
+
+The required source scan is Semgrep p/security-audit with --error, --strict, --metrics=off, and --disable-version-check. Gitleaks scans all publication source with redacted output. Generated Next.js preview keys are build artifacts and are not published. Root lint has 29 existing warnings; web lint has no errors or warnings. Browser interaction and live production integrations remain unverified.
