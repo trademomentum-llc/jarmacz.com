@@ -13,28 +13,23 @@ interface Props {
   onNavigate: (title: string) => void;
 }
 
-export default function NoteEditor({ note, allNotes, onUpdate, onDelete, onNavigate }: Props) {
+export default function NoteEditor(props: Props) {
+  return <NoteEditorContent key={props.note.id} {...props} />;
+}
+
+function NoteEditorContent({ note, allNotes, onUpdate, onDelete, onNavigate }: Props) {
   const [mode, setMode] = useState<'edit' | 'preview'>('preview');
-  const [title, setTitle] = useState(note.title);
+  const [titleDraft, setTitleDraft] = useState({ source: note.title, value: note.title });
+  if (titleDraft.source !== note.title) {
+    setTitleDraft({ source: note.title, value: note.title });
+  }
+  const title = titleDraft.value;
   const [content, setContent] = useState(note.content);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // Only reset mode when switching notes (id changes), not on content updates
-  useEffect(() => {
-    setTitle(note.title);
-    setContent(note.content);
-    setMode('preview');
-    setConfirmDelete(false);
-  }, [note.id]);
-
-  // Sync title from parent only (e.g., rename via sidebar).
-  // Do NOT overwrite content here — during editing the local state is the
-  // source of truth, and overwriting it causes the textarea cursor to jump.
-  useEffect(() => {
-    setTitle(note.title);
-  }, [note.title]);
-
+  // The keyed editor resets drafts when changing notes. A parent rename updates
+  // the title without replacing the content currently being edited.
   useEffect(() => {
     if (title === note.title && content === note.content) return;
     clearTimeout(timer.current);
@@ -104,7 +99,7 @@ export default function NoteEditor({ note, allNotes, onUpdate, onDelete, onNavig
             <>
               <input
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={(e) => setTitleDraft({ source: note.title, value: e.target.value })}
                 className="w-full text-xl font-semibold bg-transparent border-none outline-none text-[#e0e0e0] mb-6 placeholder:text-[#333]"
                 placeholder={editorConfig.titlePlaceholder}
               />

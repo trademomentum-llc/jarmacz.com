@@ -8,20 +8,17 @@ export default function RainOnGlass() {
     if (!canvas) return;
 
     // ── Tunables ──
-    let RAIN_AMOUNT = 1.0;
-    let REFRACTION = 1.0;
+    const RAIN_AMOUNT = 1.0;
+    const REFRACTION = 1.0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let paused = false;
     let destroyed = false;
 
     // ── Helpers ──
-    function random(from?: any, to?: any, interp?: any): number {
-      if (from == null) { from = 0; to = 1; }
-      else if (to == null) { to = from; from = 0; }
-      if (typeof to === 'function') { interp = to; to = from; from = 0; }
-      const delta = to - from;
-      if (!interp) interp = (n: number) => n;
-      return from + (interp(Math.random()) * delta);
+    function random(from = 1, to?: number, interp = (n: number) => n): number {
+      const start = to === undefined ? 0 : from;
+      const end = to ?? from;
+      return start + interp(Math.random()) * (end - start);
     }
     function chance(c: number) { return Math.random() <= c; }
     function createCanvas(w: number, h: number) {
@@ -39,7 +36,8 @@ export default function RainOnGlass() {
       const cx = size / 2, cy = size / 2;
       for (let py = 0; py < size; py++) {
         for (let px = 0; px < size; px++) {
-          let dx = (px - cx) / cx, dy = (py - cy) / cy;
+          const dx = (px - cx) / cx;
+          let dy = (py - cy) / cy;
           dy *= 1.0 + dy * 0.15;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist > 1) continue;
@@ -60,7 +58,8 @@ export default function RainOnGlass() {
       const cx = size / 2, cy = size / 2;
       for (let py = 0; py < size; py++) {
         for (let px = 0; px < size; px++) {
-          let dx = (px - cx) / cx, dy = (py - cy) / cy;
+          const dx = (px - cx) / cx;
+          let dy = (py - cy) / cy;
           dy *= 1.0 + dy * 0.15;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist > 1) continue;

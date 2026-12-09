@@ -34,3 +34,10 @@
 - Never hard-code credentials; load them from environment variables and document defaults in `docs/DEPLOYMENT.md`.
 - Rate limits guard against abuse; adjust thresholds in `api/app.py` only after discussing operational impact.
 - Use TLS when testing email flows; confirm SMTP credentials through a non-root account before merging.
+
+## Security Recovery Maintenance
+- Current recovery requirements are in `REQUIREMENTS.md`, design in `DESIGN.md`, and technical verification in `TECHNICAL.md`.
+- The December 8 recovery includes the dependency, lint, type, test, and source-scan fixes required to restore repository checks.
+- Web tests run with `npm --prefix web test`; Flask tests run with `python3 -m unittest discover -s api/tests -v` after installing the API requirements.
+- Keep root and web installs/audits separate. Preserve all installed-path advisory mappings and report warnings and unavailable browser/deployment checks explicitly.
+- Publish through existing PR #24 with verified signatures and passing applicable checks. The user removed required reviewer approval; security/quality checks, pull-request routing, and review-thread resolution remain enforced.
