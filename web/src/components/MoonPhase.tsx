@@ -1,4 +1,4 @@
-import { useRef, useEffect, useMemo } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
 import { moonConfig, siteConfig } from '../config';
 
 const SYNODIC = 29.53059;
@@ -42,7 +42,7 @@ function hash(x: number, y: number): number {
 
 export default function MoonPhase() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { ratio, name } = useMemo(getMoonPhase, []);
+  const [{ ratio, name }] = useState(getMoonPhase);
 
   const today = useMemo(() => {
     const d = new Date();

@@ -507,7 +507,7 @@ if __name__ == '__main__':
     logger.info(f"Debug mode: {debug}")
     
     app.run(
-        host='0.0.0.0',
+        host=os.getenv('FLASK_HOST', '127.0.0.1'),
         port=port,
         debug=debug
     )
