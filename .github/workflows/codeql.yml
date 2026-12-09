@@ -49,7 +49,7 @@ jobs:
         uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
         with:
           category: "/language:${{matrix.language}}"
-          # Default setup publishes code-scanning results. Avoid a duplicate
-          # SARIF upload, which GitHub rejects while default setup is enabled.
-          upload: never
-          wait-for-processing: false
+          # Default setup is disabled; this advanced workflow must publish
+          # results and wait for GitHub to process code-scanning alerts.
+          upload: true
+          wait-for-processing: true
