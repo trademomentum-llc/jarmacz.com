@@ -77,7 +77,7 @@ export interface StorageConfig {
   notesKey: string
 }
 
-export interface StarterNote extends Pick<Note, 'title' | 'content' | 'tags' | 'source'> {}
+export type StarterNote = Pick<Note, 'title' | 'content' | 'tags' | 'source'>;
 
 export const siteConfig: SiteConfig = {
   title: "大模型学习笔记",

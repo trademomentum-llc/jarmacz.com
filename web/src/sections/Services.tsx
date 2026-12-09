@@ -97,7 +97,7 @@ export default function Services() {
           className="font-display text-black"
           style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}
         >
-          STRATEGIC SERVICES & CONSULTING
+          STRATEGIC SERVICES &amp; CONSULTING
         </h2>
         <p className="text-black/50 mt-4 max-w-xl text-sm leading-relaxed">
           Transform your organization's AI capabilities and strategic documentation
