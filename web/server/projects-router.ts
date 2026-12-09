@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { eq, desc, asc } from "drizzle-orm";
-import { createRouter, publicQuery, adminQuery } from "./middleware";
-import { getDb } from "./queries/connection";
-import { projects } from "../db/schema";
+import { createRouter, publicQuery, adminQuery } from "./middleware.js";
+import { getDb } from "./queries/connection.js";
+import { projects } from "../db/schema.js";
 
 export const projectsRouter = createRouter({
   list: publicQuery

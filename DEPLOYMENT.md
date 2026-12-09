@@ -1,3 +1,5 @@
+> Historical cPanel/Flask runbook. The current site uses the existing Vercel project and does not require containers. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for current instructions.
+
 # jarmacz.com Deployment Guide
 
 ## NeuroDivergent AI Evolution Strategist Website

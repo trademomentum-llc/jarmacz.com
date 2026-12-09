@@ -3,10 +3,14 @@
   "framework": "vite",
   "buildCommand": "npm run vercel-build",
   "outputDirectory": "dist/public",
-  "installCommand": "npm install",
+  "installCommand": "npm ci",
   "rewrites": [
     {
-      "source": "/((?!assets/|images/).*)",
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
+    {
+      "source": "/((?!api(?:/|$)|assets/|images/).*)",
       "destination": "/index.html"
     }
   ]
